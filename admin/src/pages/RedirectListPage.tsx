@@ -327,7 +327,7 @@ const RedirectListPage = () => {
             </Modal.Title>
           </Modal.Header>
           <Modal.Body>
-            <Flex direction="column" gap={4}>
+            <Flex direction="column" gap={4} alignItems="stretch">
               <Field.Root
                 name="from"
                 error={formErrors['from']}
@@ -360,33 +360,39 @@ const RedirectListPage = () => {
                 <Field.Error />
               </Field.Root>
 
-              <Field.Root name="type">
-                <Field.Label>{t('redirect.type', 'Redirect Type')}</Field.Label>
-                <SingleSelect
-                  value={formValues.type}
-                  onChange={(value: string | number) =>
-                    handleFormChange('type', String(value) as 'permanent' | 'temporary')
-                  }
-                >
-                  <SingleSelectOption value="permanent">
-                    {t('redirect.type.permanent', '301 — Permanent')}
-                  </SingleSelectOption>
-                  <SingleSelectOption value="temporary">
-                    {t('redirect.type.temporary', '302 — Temporary')}
-                  </SingleSelectOption>
-                </SingleSelect>
-              </Field.Root>
+              <Flex gap={4} alignItems="flex-start">
+                <Box style={{ flex: 1 }}>
+                  <Field.Root name="type">
+                    <Field.Label>{t('redirect.type', 'Redirect Type')}</Field.Label>
+                    <SingleSelect
+                      value={formValues.type}
+                      onChange={(value: string | number) =>
+                        handleFormChange('type', String(value) as 'permanent' | 'temporary')
+                      }
+                    >
+                      <SingleSelectOption value="permanent">
+                        {t('redirect.type.permanent', '301 — Permanent')}
+                      </SingleSelectOption>
+                      <SingleSelectOption value="temporary">
+                        {t('redirect.type.temporary', '302 — Temporary')}
+                      </SingleSelectOption>
+                    </SingleSelect>
+                  </Field.Root>
+                </Box>
 
-              <Field.Root name="isActive">
-                <Field.Label>{t('redirect.active', 'Active')}</Field.Label>
-                <Toggle
-                  checked={formValues.isActive}
-                  onChange={() => handleFormChange('isActive', !formValues.isActive)}
-                  onLabel={t('common.on', 'On')}
-                  offLabel={t('common.off', 'Off')}
-                  aria-label="Redirect active"
-                />
-              </Field.Root>
+                <Box style={{ flex: 1 }}>
+                  <Field.Root name="isActive">
+                    <Field.Label>{t('redirect.active', 'Active')}</Field.Label>
+                    <Toggle
+                      checked={formValues.isActive}
+                      onChange={() => handleFormChange('isActive', !formValues.isActive)}
+                      onLabel={t('common.on', 'On')}
+                      offLabel={t('common.off', 'Off')}
+                      aria-label="Redirect active"
+                    />
+                  </Field.Root>
+                </Box>
+              </Flex>
 
               <Field.Root name="comment">
                 <Field.Label>{t('redirect.comment', 'Comment (optional)')}</Field.Label>
